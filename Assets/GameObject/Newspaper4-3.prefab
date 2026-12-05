@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  m_Layer: 0
+  m_Name: Newspaper4-3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 25.985882, y: 0.7109498, z: -60.671993}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4879b960f837a1a0ae4fd3c47246306, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  Name: Newspaper Article 4-3
+  Icon: {fileID: 21300000, guid: ef5813cb85a5fc74bab60db3df0721da, type: 2}
+  Pages:
+  - Text: 'What remained of the building was converted into the Branden sawmill. Since opening, 7 workers have lost their lives do to what state officials call “a pattern of nearly criminal negligence in an effort to cut costs.” '
+    Image: {fileID: 0}
+  - Text: "Mill Managers on the other hand blame industrial sabotage for accidents caused by faulty equipment: mostly rope and harness failures. “Somebody made the cuts in those ropes.“ said Manager Bob Gibb. “Just enough so we wouldn’t notice but enough so they would snap during use.”\n\nState Inspectors have found no evidence of tampering."
+    Image: {fileID: 0}
