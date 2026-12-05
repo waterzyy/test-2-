@@ -28,12 +28,12 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
-          if [ -n "$UNITY_LICENSE" ] || [ -n "$UNITY_SERIAL" ]; then
+          if [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ] && ( [ -n "$UNITY_LICENSE" ] || [ -n "$UNITY_SERIAL" ] ); then
             echo "has_license=true" >> "$GITHUB_OUTPUT"
-            echo "Unity license secret detected. Proceeding to WebGL build."
+            echo "Unity license and credentials detected. Proceeding to WebGL build."
           else
             echo "has_license=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::UNITY_LICENSE / UNITY_SERIAL not found in GitHub Secrets. Generating manual activation file (.alf) instead."
+            echo "::warning::Missing UNITY_EMAIL, UNITY_PASSWORD, or (UNITY_LICENSE / UNITY_SERIAL) in GitHub Secrets. Generating manual activation file (.alf) instead."
           fi
 
   request-activation-file:
@@ -54,10 +54,19 @@ jobs:
           name: Unity_v2020.3.46f1.alf
           path: ${{ steps.get_alf.outputs.filePath }}
 
-      - name: Fail with activation instructions
+      - name: Activation Summary
         run: |
-          echo "::error::Missing Unity license secrets (UNITY_LICENSE or UNITY_SERIAL + UNITY_EMAIL + UNITY_PASSWORD). Download the generated .alf artifact from this workflow run or activate via Unity Hub, then add secrets in Settings -> Secrets and variables -> Actions."
-          exit 1
+          cat << 'EOF' >> "$GITHUB_STEP_SUMMARY"
+          ## Требуется активация лицензии Unity для GameCI
+          Файл запроса активации **`Unity_v2020.3.46f1.alf`** успешно сгенерирован и прикреплён в **Artifacts** этого запуска!
+          
+          1. Скачайте артефакт `Unity_v2020.3.46f1.alf` ниже на странице этого запуска (распакуйте `.zip`) и обменяйте его на `.ulf` на странице [license.unity3d.com/manual](https://license.unity3d.com/manual) (либо возьмите готовый `Unity_lic.ulf` из локального Unity Hub: `C:\ProgramData\Unity\Unity_lic.ulf` / `~/.local/share/unity3d/Unity/Unity_lic.ulf`).
+          2. Откройте **Settings → Secrets and variables → Actions → New repository secret** и добавьте 3 секрета:
+             - `UNITY_LICENSE` — полное текстовое содержимое файла `.ulf` (или `UNITY_SERIAL` для Plus/Pro)
+             - `UNITY_EMAIL` — email вашего аккаунта Unity
+             - `UNITY_PASSWORD` — пароль аккаунта Unity (выйдите из Unity Hub локально, если используете Personal-лицензию, чтобы освободить слот)
+          3. Перейдите во вкладку **Actions → Build and Deploy Unity WebGL → Run workflow** (или нажмите **Re-run all jobs**), чтобы запустить полную сборку и автодеплой на GitHub Pages.
+          EOF
 
   build-webgl:
     name: Build Unity WebGL
