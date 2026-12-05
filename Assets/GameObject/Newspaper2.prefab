@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  m_Layer: 0
+  m_Name: Newspaper2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 25.985882, y: 0.7109498, z: -60.671993}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4879b960f837a1a0ae4fd3c47246306, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  Name: Newspaper cutout
+  Icon: {fileID: 21300000, guid: 56a67dd5ebac48e4a80432225947c6a6, type: 2}
+  Pages:
+  - Text: "POCONO VANISHINGS: NO TRACE OF MISSING CAMPERS. April 4th 1985. \nSince 1978, twelve campers have disappeared over a '100 mile streach of the Pocono Mountains. \n\n\"We conduct dozens of rescue missions each year\" says Park Ranger Charlie Plank. \"People come up here to camp and hike all the time without any experience. Accidents happen\" "
+    Image: {fileID: 0}
+  - Text: "While most rescues are successful these 12 have stumped park rangers and local police.\n\nCampfires left burning, boots and jackets left behind, radios still playing. It's like these people we're ripped away from their campsites\" says Abe Bradley who was involved in the search for "
+    Image: {fileID: 0}
+  - Text: (I can't read anymore. The ink has faded.)
+    Image: {fileID: 0}

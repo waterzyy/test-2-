@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - RE Camera
+  - Agent
+  - Ground
+  - Re Camera Trigger
+  - Attack Trigger
+  - Killer
+  - RE Camera Trigger
+  - Test
+  - Interactive
+  - Entrance Point
+  - Obstacle
+  - Ground Cement
+  - Ground Grass
+  - Ground Rubble
+  - Ground Water
+  - Ground Metal
+  - Ground Wood
+  - Ground Tile
+  - Ground Cement2
+  - Ground Water2
+  - Orbit Cam
+  - Fire
+  - DecalLayer2
+  - DecalLayer3
+  - DecalLayer1
+  - DecalLayer4
+  - GroundStairs
+  - GroundGrass
+  - Dialogue
+  - InspectableEvent
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - 
+  - Ground
+  - Walls
+  - Bounds
+  - Camera Triggers
+  - Baked Lighting
+  - Object Obstacles
+  - Debris
+  - Decal Layer 1
+  - 
+  - 
+  - 
+  - Interactives
+  - ghost
+  - flies
+  - Player
+  - Scenario
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0

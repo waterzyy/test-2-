@@ -1,0 +1,131 @@
+name: Build and Deploy Unity WebGL
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - 'arena/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  check-secrets:
+    name: Check Unity License Secrets
+    runs-on: ubuntu-latest
+    outputs:
+      has_license: ${{ steps.check.outputs.has_license }}
+    steps:
+      - name: Verify Unity credentials
+        id: check
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ] && ( [ -n "$UNITY_LICENSE" ] || [ -n "$UNITY_SERIAL" ] ); then
+            echo "has_license=true" >> "$GITHUB_OUTPUT"
+            echo "Unity license and credentials detected. Proceeding to WebGL build."
+          else
+            echo "has_license=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Missing UNITY_EMAIL, UNITY_PASSWORD, or (UNITY_LICENSE / UNITY_SERIAL) in GitHub Secrets. Generating manual activation file (.alf) instead."
+          fi
+
+  request-activation-file:
+    name: Request Unity Activation File (.alf)
+    needs: check-secrets
+    if: needs.check-secrets.outputs.has_license != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request manual activation file
+        id: get_alf
+        uses: game-ci/unity-request-activation-file@v2.1.0
+        with:
+          unityVersion: 2020.3.46f1
+
+      - name: Upload activation file (.alf)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unity_v2020.3.46f1.alf
+          path: ${{ steps.get_alf.outputs.filePath }}
+
+      - name: Activation Summary
+        run: |
+          cat << 'EOF' >> "$GITHUB_STEP_SUMMARY"
+          ## Требуется активация лицензии Unity для GameCI
+          Файл запроса активации **`Unity_v2020.3.46f1.alf`** успешно сгенерирован и прикреплён в **Artifacts** этого запуска!
+          
+          1. Скачайте артефакт `Unity_v2020.3.46f1.alf` ниже на странице этого запуска (распакуйте `.zip`) и обменяйте его на `.ulf` на странице [license.unity3d.com/manual](https://license.unity3d.com/manual) (либо возьмите готовый `Unity_lic.ulf` из локального Unity Hub: `C:\ProgramData\Unity\Unity_lic.ulf` / `~/.local/share/unity3d/Unity/Unity_lic.ulf`).
+          2. Откройте **Settings → Secrets and variables → Actions → New repository secret** и добавьте 3 секрета:
+             - `UNITY_LICENSE` — полное текстовое содержимое файла `.ulf` (или `UNITY_SERIAL` для Plus/Pro)
+             - `UNITY_EMAIL` — email вашего аккаунта Unity
+             - `UNITY_PASSWORD` — пароль аккаунта Unity (выйдите из Unity Hub локально, если используете Personal-лицензию, чтобы освободить слот)
+          3. Перейдите во вкладку **Actions → Build and Deploy Unity WebGL → Run workflow** (или нажмите **Re-run all jobs**), чтобы запустить полную сборку и автодеплой на GitHub Pages.
+          EOF
+
+  build-webgl:
+    name: Build Unity WebGL
+    needs: check-secrets
+    if: needs.check-secrets.outputs.has_license == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf "/usr/local/share/boost"
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-WebGL-2020.3.46f1-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-WebGL-2020.3.46f1-
+            Library-WebGL-
+
+      - name: Build Unity WebGL Project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          targetPlatform: WebGL
+          unityVersion: 2020.3.46f1
+          buildName: WebGL
+          buildsPath: build
+          versioning: Custom
+          version: '1.0.0'
+
+      - name: Prepare static hosting files
+        run: |
+          touch build/WebGL/WebGL/.nojekyll
+
+      - name: Upload WebGL Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PowerDrillMassacre-WebGL
+          path: build/WebGL/WebGL
+
+      - name: Deploy to GitHub Pages (gh-pages branch)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/WebGL/WebGL
+          publish_branch: gh-pages
+          force_orphan: true
